@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Speakout Elementary – 250-Question Exam Practice Bank</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --dark: #0f172a;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* Header & Sticky Nav */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 14px 10px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .stat-pill .val { color: var(--primary); }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn-success { background: var(--success); color: #fff; }
+
+    /* Instant Grading Toggle */
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--success-soft);
+      border: 1.5px solid var(--success-border);
+      color: #065f46;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .toggle-pill.off {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+    }
+    .toggle-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toggle-dot {
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--success);
+      position: relative;
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+    .toggle-pill.off .toggle-dot { background: #94a3b8; }
+    .toggle-dot::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .toggle-pill:not(.off) .toggle-dot::after { transform: translateX(13px); }
+
+    /* Progress Bar */
+    .progress-track {
+      margin-top: 9px;
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 9px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .section-banner h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .section-banner p { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .card.is-correct { border-color: var(--success); background: var(--success-soft); }
+    .card.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .q-num { color: var(--primary); margin-right: 4px; }
+    .q-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .q-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .q-status.ok { background: #d1fae5; color: #065f46; }
+    .q-status.no { background: #ffe4e6; color: #9f1239; }
+
+    /* MCQ Options */
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover { border-color: var(--primary-border); background: var(--primary-soft); }
+    .opt-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Text Inputs */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .model-ans {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* Reading Passages */
+    .passage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .passage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .passage-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .level-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .lvl-easy { background: #dcfce7; color: #166534; }
+    .lvl-medium { background: #e0f2fe; color: #075985; }
+    .lvl-hard { background: #fef3c7; color: #92400e; }
+    .lvl-vhard { background: #f3e8ff; color: #6b21a8; }
+
+    .passage-text {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .comp-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .comp-item p { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+
+    /* Word Bank 3x2 Box */
+    .wb-box {
+      border: 2px solid var(--primary-border);
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .wb-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .wb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .word-chip {
+      border: 1.5px solid #a5b4fc;
+      background: #fff;
+      color: #312e81;
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .word-chip:hover { background: #e0e7ff; }
+    .word-chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-hover);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22);
+    }
+    .word-chip.used {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: var(--border-strong);
+      text-decoration: line-through;
+    }
+
+    .wb-sent {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+    .wb-sent.ok { border-color: var(--success); background: var(--success-soft); }
+    .wb-sent.no { border-color: var(--danger); background: var(--danger-soft); }
+    .wb-input {
+      width: 102px;
+      padding: 5px 8px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      background: #fff;
+    }
+    .wb-input:focus { border-color: var(--primary); }
+
+    /* Answer Key */
+    .key-section-card {
+      background: var(--surface);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .key-header {
+      background: var(--success-soft);
+      border-bottom: 1px solid var(--success-border);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .key-header h2 { margin: 0; font-size: 17px; font-weight: 800; color: #065f46; }
+    .key-body { padding: 16px; }
+    .key-body.hidden { display: none; }
+    .key-group { margin-bottom: 18px; }
+    .key-group h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); }
+    .key-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .key-pill {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 7px;
+    }
+    .key-item {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* Banner */
+    .status-toast {
+      max-width: 1120px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+    }
+    .status-toast.hidden { display: none; }
+    .status-toast-inner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #312e81;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Reset Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .modal-box h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+    .modal-box p { margin: 0 0 16px; font-size: 13.5px; color: var(--text-muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* Floating Action Button: اسال الحج متوالي */
+    .ai-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid #fde68a;
+      background: linear-gradient(135deg, #0f172a, #312e81);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      font-family: inherit;
+    }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.42); }
+    .ai-fab:active { transform: scale(0.96); }
+    .ai-fab-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    /* AI Chat Drawer */
+    .chat-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0;
+    }
+    .chat-overlay.open { display: flex; }
+    @media (min-width: 640px) {
+      .chat-overlay { padding: 20px; align-items: flex-end; }
+    }
+    .chat-drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 82vh;
+      max-height: 680px;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      animation: slideUp 0.22s ease;
+    }
+    @media (min-width: 640px) {
+      .chat-drawer { border-radius: 20px; height: 600px; }
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .chat-header {
+      background: linear-gradient(135deg, #0f172a, #312e81);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      border: 2px solid #fde68a;
+    }
+    .chat-profile h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .chat-profile span { font-size: 11px; color: #cbd5e1; }
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chat-close, .chat-icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chat-close { font-size: 18px; }
+    .chat-icon-btn:hover, .chat-close:hover { background: rgba(255, 255, 255, 0.26); }
+    .chat-settings {
+      display: none;
+      padding: 10px 12px;
+      background: #eef2ff;
+      border-bottom: 1px solid var(--primary-border);
+      font-size: 12px;
+    }
+    .chat-settings.open { display: block; }
+    .chat-settings-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chat-settings-input {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      background: #fff;
+      outline: none;
+      direction: ltr;
+    }
+    .chat-settings-input:focus { border-color: var(--primary); }
+    .chat-mode-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .chat-prompts {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .chat-prompts::-webkit-scrollbar { display: none; }
+    .prompt-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--primary-border);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .prompt-chip:hover { background: var(--primary-soft); }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafc;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-right-radius: 4px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-loading {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .chat-input-bar {
+      padding: 10px 12px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      outline: none;
+      font-family: inherit;
+    }
+    .chat-input:focus { border-color: var(--primary); }
+    .chat-send {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chat-send:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    @media print {
+      .no-print, .app-header, .ai-fab, .chat-overlay, .modal-backdrop, .status-toast { display: none !important; }
+      body { padding-bottom: 0; background: #fff; }
+      .panel { display: block !important; page-break-after: always; }
+      .card, .passage-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">250</div>
+          <div>
+            <h1>Speakout Elementary – 250-Question Exam Practice Bank</h1>
+            <div class="brand-sub">بنك أسئلة تفاعلي مستقل • يعمل على الموبايل والكمبيوتر • مدعوم بالحج متوالي</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="stat-pill">
+            <span>الدرجة: <span id="score-display" class="val ltr">0 / 500</span></span>
+            <span style="color:#cbd5e1">|</span>
+            <span>التقدم: <span id="progress-text" class="val ltr">0%</span></span>
+          </div>
+          <label id="instant-toggle-label" class="toggle-pill" title="تقييم كل نقطة فور الإجابة عليها">
+            <input id="toggle-instant" type="checkbox" checked />
+            <span class="toggle-dot"></span>
+            <span>تصحيح فوري</span>
+          </label>
+          <button id="btn-check" class="btn btn-primary" type="button">تصحيح تلقائي</button>
+          <button id="btn-print" class="btn btn-outline" type="button">طباعة / PDF</button>
+          <button id="btn-reset" class="btn btn-danger" type="button">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <nav class="tabs" id="main-tabs">
+        <button type="button" class="tab-btn active" data-tab="part-1">الجزء 1: اختر (1–100)</button>
+        <button type="button" class="tab-btn" data-tab="part-2">الجزء 2: أكمل (101–150)</button>
+        <button type="button" class="tab-btn" data-tab="part-3">الجزء 3: قطع القراءة (151–200)</button>
+        <button type="button" class="tab-btn" data-tab="part-4">الجزء 4: بنك الكلمات (201–250)</button>
+        <button type="button" class="tab-btn" data-tab="answer-key">مفتاح الإجابات (1–250)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Status Toast -->
+  <div id="status-toast" class="status-toast hidden no-print">
+    <div class="status-toast-inner">
+      <span id="status-msg"></span>
+      <button id="close-toast" type="button" class="btn btn-outline" style="padding:3px 9px;font-size:11px;">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- PART 1 -->
+    <section id="panel-part-1" class="panel active">
+      <div class="section-banner">
+        <div>
+          <span class="badge">PART 1</span>
+          <h2>Choose the Correct Answer (1–100)</h2>
+          <p>اختر إجابة واحدة صحيحة لكل سؤال. الاختيارات A, B, C, D موجودة مباشرة تحت كل سؤال.</p>
+        </div>
+        <span class="q-hint ltr">100 Questions</span>
+      </div>
+      <div id="part-1-list" class="grid-2"></div>
+    </section>
+
+    <!-- PART 2 -->
+    <section id="panel-part-2" class="panel">
+      <div class="section-banner">
+        <div>
+          <span class="badge">PART 2</span>
+          <h2>Complete the Sentences (101–150)</h2>
+          <p>اكتب الكلمة أو الصيغة الصحيحة للفعل في الفراغ ثم اضغط "تصحيح تلقائي".</p>
+        </div>
+        <span class="q-hint ltr">50 Questions</span>
+      </div>
+      <div id="part-2-list" class="grid-2"></div>
+    </section>
+
+    <!-- PART 3 -->
+    <section id="panel-part-3" class="panel">
+      <div class="section-banner">
+        <div>
+          <span class="badge">PART 3</span>
+          <h2>Reading Comprehension – Expanded Passages (151–200)</h2>
+          <p>5 قطع قراءة طويلة وموسّعة، كل قطعة يتبعها 10 أسئلة فهم مع خانات للإجابة.</p>
+        </div>
+        <span class="q-hint ltr">5 Passages • 50 Questions</span>
+      </div>
+      <div id="part-3-list"></div>
+    </section>
+
+    <!-- PART 4 -->
+    <section id="panel-part-4" class="panel">
+      <div class="section-banner">
+        <div>
+          <span class="badge">PART 4</span>
+          <h2>Word Bank – 3×2 Boxed Grids (201–250)</h2>
+          <p>اضغط على أي كلمة من المربع ثم اضغط على الفراغ المناسب لملئها (أو اكتب الكلمة مباشرة).</p>
+        </div>
+        <span class="q-hint ltr">50 Sets • 6 Slots each</span>
+      </div>
+      <div id="part-4-list"></div>
+    </section>
+
+    <!-- ANSWER KEY -->
+    <section id="panel-answer-key" class="panel">
+      <div class="key-section-card">
+        <div class="key-header">
+          <div>
+            <span class="badge" style="background:#d1fae5;color:#065f46;">ANSWER KEY</span>
+            <h2>مفتاح الإجابات الكامل (1–250)</h2>
+          </div>
+          <button id="btn-toggle-key" type="button" class="btn btn-success">إظهار / إخفاء الإجابات</button>
+        </div>
+        <div id="answer-key-body" class="key-body hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop no-print">
+    <div class="modal-box">
+      <h3>تأكيد إعادة الضبط</h3>
+      <p>هل أنت متأكد أنك تريد مسح جميع الإجابات المحفوظة والبدء من جديد؟</p>
+      <div class="modal-actions">
+        <button id="cancel-reset" type="button" class="btn btn-outline">إلغاء</button>
+        <button id="confirm-reset" type="button" class="btn btn-danger">مسح الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Assistant Button: اسال الحج متوالي -->
+  <button id="ai-fab" type="button" class="ai-fab no-print" aria-label="اسال الحج متوالي">
+    <span class="ai-fab-avatar">👴</span>
+    <span>اسال الحج متوالي</span>
+  </button>
+
+  <!-- AI Chat Drawer -->
+  <div id="chat-overlay" class="chat-overlay no-print">
+    <div class="chat-drawer" role="dialog" aria-label="اسال الحج متوالي">
+      <div class="chat-header">
+        <div class="chat-profile">
+          <div class="chat-avatar">👴</div>
+          <div>
+            <h3>الحج متوالي (مساعدك الذكي)</h3>
+            <span>معاك في شرح الجرامر والقطع وتصحيح الإجابات</span>
+            <div><span id="chat-mode-badge" class="chat-mode-badge">متصل بـ Gemini AI ⚡</span></div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button id="chat-settings-toggle" type="button" class="chat-icon-btn" title="إعدادات مفتاح API" aria-label="إعدادات">⚙️</button>
+          <button id="chat-close" type="button" class="chat-close" aria-label="إغلاق">×</button>
+        </div>
+      </div>
+
+      <div id="chat-settings" class="chat-settings">
+        <div style="font-weight:700;color:#312e81;">مفتاح Gemini API (اختياري للاستخدام الخارجي)</div>
+        <div style="color:#475569;margin-top:2px;">في هذه البيئة يعمل الحج متوالي تلقائياً بالذكاء الاصطناعي. لو حملت الملف على جهازك تقدر تحط مفتاحك هنا (يتحفظ في localStorage) أو تعتمد على الوضع الأوفلاين الذكي.</div>
+        <div class="chat-settings-row">
+          <input id="api-key-input" type="password" class="chat-settings-input" placeholder="AIza..." autocomplete="off" />
+          <button id="save-api-key" type="button" class="btn btn-primary" style="padding:5px 10px;">حفظ</button>
+          <button id="clear-api-key" type="button" class="btn btn-danger" style="padding:5px 9px;">مسح</button>
+        </div>
+      </div>
+
+      <div class="chat-prompts">
+        <button type="button" class="prompt-chip" data-prompt="اشرح لي قاعدة Present Simple بطريقة بسيطة مع أمثلة">اشرح لي Present Simple</button>
+        <button type="button" class="prompt-chip" data-prompt="إيه الفرق بين much و many مع أمثلة سهلة؟">الفرق بين much و many</button>
+        <button type="button" class="prompt-chip" data-prompt="إزاي أحل سؤال القطعة (Reading) بسهولة في الامتحان؟">إزاي أحل سؤال القطعة؟</button>
+        <button type="button" class="prompt-chip" data-prompt="راجع معايا إجابة سؤال في الامتحان، أكتب لك السؤال وإجابتي؟">راجع معايا إجابة</button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg msg-bot">أهلاً بيك يا ابني! أنا <strong>الحج متوالي</strong> 👋
+اسألني في أي قاعدة في منهج <strong>Speakout Elementary</strong>، أو اكتب رقم أي سؤال (من 1 لـ 250)، أو راجع معايا إجابتك.. وأنا هبسطهالك بالمصري وبأمثلة إنجليزي سهلة!</div>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar">
+        <input id="chat-input" type="text" class="chat-input" placeholder="اكتب سؤالك للحج متوالي..." autocomplete="off" />
+        <button id="chat-send" type="submit" class="chat-send">إرسال</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORE_KEY = 'speakout_elementary_250_standalone_v1';
+
+      const EXAM_PART1 = [
+        { id: 1, q: "My name ___ Ahmed.", opts: ["am", "is", "are", "be"], ans: "B" },
+        { id: 2, q: "They ___ from Egypt.", opts: ["am", "is", "are", "be"], ans: "C" },
+        { id: 3, q: "___ she a student?", opts: ["Am", "Is", "Are", "Be"], ans: "B" },
+        { id: 4, q: "This is ___ book. (I)", opts: ["me", "mine", "my", "I"], ans: "C" },
+        { id: 5, q: "These bags are ___. (we)", opts: ["our", "ours", "us", "we"], ans: "B" },
+        { id: 6, q: "___ you open the window, please?", opts: ["Could", "Are", "Have", "Does"], ans: "A" },
+        { id: 7, q: "I usually ___ up at seven.", opts: ["gets", "get", "getting", "got"], ans: "B" },
+        { id: 8, q: "My brother ___ English every day.", opts: ["study", "studys", "studies", "studying"], ans: "C" },
+        { id: 9, q: "She ___ like coffee.", opts: ["don't", "doesn't", "isn't", "not"], ans: "B" },
+        { id: 10, q: "___ your father work in a bank?", opts: ["Do", "Is", "Does", "Has"], ans: "C" },
+        { id: 11, q: "What time ___ the film start?", opts: ["do", "does", "is", "are"], ans: "B" },
+        { id: 12, q: "We ___ watch TV in the morning.", opts: ["doesn't", "aren't", "don't", "hasn't"], ans: "C" },
+        { id: 13, q: "I ___ got two sisters.", opts: ["has", "have", "am", "do"], ans: "B" },
+        { id: 14, q: "He ___ got a new phone.", opts: ["have", "is", "has", "are"], ans: "C" },
+        { id: 15, q: "___ they got any children?", opts: ["Have", "Has", "Do", "Are"], ans: "A" },
+        { id: 16, q: "I ___ go to the cinema. Maybe once a year.", opts: ["always", "usually", "hardly ever", "often"], ans: "C" },
+        { id: 17, q: "She is ___ late for class. She arrives on time every day.", opts: ["never", "always", "often", "usually"], ans: "A" },
+        { id: 18, q: "There ___ a supermarket near my house.", opts: ["are", "is", "be", "have"], ans: "B" },
+        { id: 19, q: "There ___ two bedrooms in the flat.", opts: ["is", "am", "are", "be"], ans: "C" },
+        { id: 20, q: "___ there any cafés near here?", opts: ["Is", "Are", "Do", "Does"], ans: "B" },
+        { id: 21, q: "You ___ buy stamps at the post office.", opts: ["can", "are", "has", "does"], ans: "A" },
+        { id: 22, q: "This coffee is ___ hot. I can't drink it.", opts: ["very", "too", "much", "many"], ans: "B" },
+        { id: 23, q: "There aren't ___ chairs in the room.", opts: ["some", "any", "much", "a"], ans: "B" },
+        { id: 24, q: "I'd like ___ apple, please.", opts: ["a", "an", "some", "any"], ans: "B" },
+        { id: 25, q: "How ___ eggs do we need?", opts: ["much", "many", "any", "a lot"], ans: "B" },
+        { id: 26, q: "How ___ milk is there?", opts: ["many", "few", "much", "some"], ans: "C" },
+        { id: 27, q: "We have ___ rice, but we need more.", opts: ["a few", "some", "many", "an"], ans: "B" },
+        { id: 28, q: "There isn't ___ water in the bottle.", opts: ["many", "a few", "much", "an"], ans: "C" },
+        { id: 29, q: "I ___ at home yesterday.", opts: ["am", "were", "was", "be"], ans: "C" },
+        { id: 30, q: "They ___ tired last night.", opts: ["was", "were", "are", "is"], ans: "B" },
+        { id: 31, q: "We ___ a film last weekend.", opts: ["watch", "watches", "watched", "watching"], ans: "C" },
+        { id: 32, q: "She ___ to the supermarket yesterday.", opts: ["go", "goes", "went", "going"], ans: "C" },
+        { id: 33, q: "I didn't ___ breakfast this morning.", opts: ["had", "have", "having", "has"], ans: "B" },
+        { id: 34, q: "___ you see your friend yesterday?", opts: ["Do", "Does", "Did", "Were"], ans: "C" },
+        { id: 35, q: "He ___ buy a new car last year.", opts: ["doesn't", "didn't", "wasn't", "don't"], ans: "B" },
+        { id: 36, q: "The opposite of expensive is ___.", opts: ["cheap", "crowded", "noisy", "modern"], ans: "A" },
+        { id: 37, q: "A train is usually ___ than a bus.", opts: ["fast", "faster", "fastest", "more fast"], ans: "B" },
+        { id: 38, q: "This is ___ restaurant in town.", opts: ["good", "better", "the best", "best than"], ans: "C" },
+        { id: 39, q: "My bag is ___ than yours.", opts: ["heavy", "heaviest", "heavier", "more heavy"], ans: "C" },
+        { id: 40, q: "English is ___ than I thought.", opts: ["easy", "easier", "easiest", "the easier"], ans: "B" },
+        { id: 41, q: "Look! The children ___ football.", opts: ["play", "plays", "are playing", "played"], ans: "C" },
+        { id: 42, q: "I ___ dinner at the moment.", opts: ["cook", "cooks", "am cooking", "cooked"], ans: "C" },
+        { id: 43, q: "She usually ___ jeans, but today she ___ a dress.", opts: ["wears / is wearing", "is wearing / wears", "wear / wearing", "wore / wears"], ans: "A" },
+        { id: 44, q: "They ___ TV now.", opts: ["don't watch", "aren't watching", "doesn't watch", "not watching"], ans: "B" },
+        { id: 45, q: "___ he studying now?", opts: ["Does", "Do", "Is", "Are"], ans: "C" },
+        { id: 46, q: "I ___ swim, but I can't dive.", opts: ["can", "have", "am", "do"], ans: "A" },
+        { id: 47, q: "You ___ smoke in a hospital.", opts: ["can", "can't", "are", "have"], ans: "B" },
+        { id: 48, q: "I ___ wear a uniform at work. It's a rule.", opts: ["have to", "can to", "has to", "having to"], ans: "A" },
+        { id: 49, q: "She ___ get up early tomorrow.", opts: ["have to", "has to", "have", "is have to"], ans: "B" },
+        { id: 50, q: "You ___ come early; the meeting starts at noon.", opts: ["don't have to", "can't", "mustn't to", "doesn't have to"], ans: "A" },
+        { id: 51, q: "I'm ___ visit my uncle next weekend.", opts: ["will", "going", "going to", "go to"], ans: "C" },
+        { id: 52, q: "___ they going to travel in July?", opts: ["Do", "Are", "Is", "Have"], ans: "B" },
+        { id: 53, q: "I'd like ___ a new language.", opts: ["learn", "learning", "to learn", "learned"], ans: "C" },
+        { id: 54, q: "I think it ___ rain tomorrow.", opts: ["will", "is", "does", "has"], ans: "A" },
+        { id: 55, q: "Take an umbrella. It ___ rain later.", opts: ["might", "must to", "has", "are"], ans: "A" },
+        { id: 56, q: "He ___ be late. He always arrives early.", opts: ["might", "won't", "doesn't", "isn't to"], ans: "B" },
+        { id: 57, q: "You ___ see a doctor if you feel ill.", opts: ["should", "shouldn't to", "are", "has"], ans: "A" },
+        { id: 58, q: "You ___ eat too much sugar.", opts: ["should", "shouldn't", "are", "can to"], ans: "B" },
+        { id: 59, q: "She speaks English ___.", opts: ["good", "well", "careful", "easy"], ans: "B" },
+        { id: 60, q: "He is a ___ driver.", opts: ["carefully", "well", "careful", "slowly"], ans: "C" },
+        { id: 61, q: "My sister is a ___ singer.", opts: ["beautifully", "good", "well", "easily"], ans: "B" },
+        { id: 62, q: "I ___ never ___ sushi.", opts: ["has / eat", "have / eaten", "did / eaten", "am / eating"], ans: "B" },
+        { id: 63, q: "___ you ever been to London?", opts: ["Did", "Have", "Are", "Do"], ans: "B" },
+        { id: 64, q: "She ___ finished her homework.", opts: ["have", "has", "is", "did"], ans: "B" },
+        { id: 65, q: "They haven't ___ the new film yet.", opts: ["saw", "see", "seen", "seeing"], ans: "C" },
+        { id: 66, q: "I ___ my grandparents last Friday.", opts: ["have visited", "visit", "visited", "visiting"], ans: "C" },
+        { id: 67, q: "We ___ to Alexandria in 2023.", opts: ["have gone", "went", "go", "have went"], ans: "B" },
+        { id: 68, q: "Have you ___ eaten Japanese food?", opts: ["ever", "yesterday", "last", "ago"], ans: "A" },
+        { id: 69, q: "I have ___ been to Paris. (not at any time)", opts: ["already", "yet", "never", "ever"], ans: "C" },
+        { id: 70, q: "There is ___ orange on the table.", opts: ["a", "an", "some", "any"], ans: "B" },
+        { id: 71, q: "I need ___ information about the course.", opts: ["an", "many", "some", "a few"], ans: "C" },
+        { id: 72, q: "The children are ___ the garden.", opts: ["in", "between", "under", "at to"], ans: "A" },
+        { id: 73, q: "The bank is ___ the post office and the café.", opts: ["between", "behind of", "next", "in front"], ans: "A" },
+        { id: 74, q: "Turn left ___ the traffic lights.", opts: ["on", "at", "in", "under"], ans: "B" },
+        { id: 75, q: "My birthday is ___ June.", opts: ["at", "on", "in", "from"], ans: "C" },
+        { id: 76, q: "I get up ___ 6:30.", opts: ["in", "on", "at", "by"], ans: "C" },
+        { id: 77, q: "We go to school ___ Monday.", opts: ["in", "on", "at", "from"], ans: "B" },
+        { id: 78, q: "A person who teaches is a ___.", opts: ["nurse", "teacher", "waiter", "driver"], ans: "B" },
+        { id: 79, q: "You can buy medicine at a ___.", opts: ["pharmacy", "bakery", "station", "library"], ans: "A" },
+        { id: 80, q: "I'm sorry ___ being late.", opts: ["of", "for", "to", "at"], ans: "B" },
+        { id: 81, q: "Would you like ___ tea?", opts: ["any", "a", "some", "many"], ans: "C" },
+        { id: 82, q: "Can I ___ your phone, please?", opts: ["borrow", "borrowing", "borrowed", "borrows"], ans: "A" },
+        { id: 83, q: "What's the matter? – I ___ a headache.", opts: ["am", "have", "has", "do"], ans: "B" },
+        { id: 84, q: "You should ___ more water.", opts: ["drinking", "drank", "drink", "drinks"], ans: "C" },
+        { id: 85, q: "The past participle of 'write' is ___.", opts: ["wrote", "written", "writing", "writes"], ans: "B" },
+        { id: 86, q: "The past simple of 'buy' is ___.", opts: ["buyed", "bought", "buying", "buys"], ans: "B" },
+        { id: 87, q: "The comparative of 'bad' is ___.", opts: ["badder", "worst", "worse", "more bad"], ans: "C" },
+        { id: 88, q: "The superlative of 'good' is ___.", opts: ["better", "best", "the best", "goodest"], ans: "C" },
+        { id: 89, q: "Choose the correct sentence.", opts: ["She don't work.", "She doesn't works.", "She doesn't work.", "She not work."], ans: "C" },
+        { id: 90, q: "Choose the correct sentence.", opts: ["I am agree.", "I agree.", "I agreeing.", "I does agree."], ans: "B" },
+        { id: 91, q: "Choose the correct sentence.", opts: ["He can to swim.", "He cans swim.", "He can swim.", "He can swimming."], ans: "C" },
+        { id: 92, q: "Choose the correct sentence.", opts: ["Have you ever saw it?", "Did you ever seen it?", "Have you ever seen it?", "Have ever you see it?"], ans: "C" },
+        { id: 93, q: "Choose the correct sentence.", opts: ["They was at home.", "They were at home.", "They is at home.", "They be at home."], ans: "B" },
+        { id: 94, q: "Choose the correct sentence.", opts: ["There are a park.", "There is two parks.", "There are two parks.", "There be two parks."], ans: "C" },
+        { id: 95, q: "Choose the correct sentence.", opts: ["How much apples?", "How many apples?", "How many water?", "How much books?"], ans: "B" },
+        { id: 96, q: "Choose the correct sentence.", opts: ["I'm going study.", "I'm going to studying.", "I'm going to study.", "I going to study."], ans: "C" },
+        { id: 97, q: "Choose the correct sentence.", opts: ["He drives careful.", "He drives carefully.", "He drive carefully.", "He carefully drive."], ans: "B" },
+        { id: 98, q: "Choose the correct sentence.", opts: ["I have finished yesterday.", "I finished yesterday.", "I has finished yesterday.", "I finishing yesterday."], ans: "B" },
+        { id: 99, q: "My mother ___ dinner every evening.", opts: ["cook", "cooks", "cooking", "cooked"], ans: "B" },
+        { id: 100, q: "We ___ in a hotel last summer.", opts: ["stay", "stays", "stayed", "staying"], ans: "C" }
+      ];
+
+      const EXAM_PART2 = [
+        { id: 101, q: "She ___ from Cairo.", hint: "be", ans: ["is"] },
+        { id: 102, q: "I ___ a computer science student.", hint: "be", ans: ["am"] },
+        { id: 103, q: "___ you speak English?", hint: "do", ans: ["do"] },
+        { id: 104, q: "My father ___ to work at eight.", hint: "go", ans: ["goes"] },
+        { id: 105, q: "He doesn't ___ coffee.", hint: "like", ans: ["like"] },
+        { id: 106, q: "We ___ got a small flat.", hint: "have", ans: ["have"] },
+        { id: 107, q: "Sara ___ got two brothers.", hint: "have", ans: ["has"] },
+        { id: 108, q: "I ___ visit the cinema.", hint: "frequency: 0%", ans: ["never"] },
+        { id: 109, q: "There ___ a bank opposite the school.", hint: "be", ans: ["is"] },
+        { id: 110, q: "There ___ three books on the desk.", hint: "be", ans: ["are"] },
+        { id: 111, q: "___ there any cafés near here?", hint: "be", ans: ["are"] },
+        { id: 112, q: "I need ___ eggs and some milk.", hint: "a/an/some", ans: ["some"] },
+        { id: 113, q: "How ___ money have you got?", hint: "much/many", ans: ["much"] },
+        { id: 114, q: "How ___ students are in your class?", hint: "much/many", ans: ["many"] },
+        { id: 115, q: "We haven't got ___ bread.", hint: "some/any", ans: ["any"] },
+        { id: 116, q: "Yesterday, I ___ at home.", hint: "be", ans: ["was"] },
+        { id: 117, q: "They ___ football last Friday.", hint: "play", ans: ["played"] },
+        { id: 118, q: "She ___ to work by bus yesterday.", hint: "go", ans: ["went"] },
+        { id: 119, q: "I didn't ___ the film.", hint: "see", ans: ["see"] },
+        { id: 120, q: "___ you have a good holiday?", hint: "do – past", ans: ["did"] },
+        { id: 121, q: "This car is ___ than that one.", hint: "fast", ans: ["faster"] },
+        { id: 122, q: "This is the ___ building in the city.", hint: "tall", ans: ["tallest"] },
+        { id: 123, q: "My room is ___ than yours.", hint: "big", ans: ["bigger"] },
+        { id: 124, q: "Look! He ___ (run) in the park.", hint: "run", ans: ["is running"] },
+        { id: 125, q: "We ___ (study) English at the moment.", hint: "study", ans: ["are studying"] },
+        { id: 126, q: "She usually ___ (wear) trainers.", hint: "wear", ans: ["wears"] },
+        { id: 127, q: "Today she ___ (wear) high heels.", hint: "wear", ans: ["is wearing"] },
+        { id: 128, q: "I ___ swim very well.", hint: "can", ans: ["can"] },
+        { id: 129, q: "You ___ park here; it's not allowed.", hint: "can", ans: ["can't", "cannot"] },
+        { id: 130, q: "My brother ___ to wear a uniform.", hint: "have", ans: ["has"] },
+        { id: 131, q: "We ___ have to work tomorrow. It's a holiday.", hint: "negative", ans: ["don't", "do not"] },
+        { id: 132, q: "I'm ___ to visit my aunt next week.", hint: "go", ans: ["going"] },
+        { id: 133, q: "___ you going to cook tonight?", hint: "be", ans: ["are"] },
+        { id: 134, q: "I would like ___ order a sandwich.", hint: "to", ans: ["to"] },
+        { id: 135, q: "I think they ___ win the match.", hint: "will", ans: ["will"] },
+        { id: 136, q: "It ___ rain later, but I'm not sure.", hint: "might", ans: ["might"] },
+        { id: 137, q: "You ___ eat more vegetables.", hint: "should", ans: ["should"] },
+        { id: 138, q: "You ___ drive so fast. It's dangerous.", hint: "shouldn't", ans: ["shouldn't", "should not"] },
+        { id: 139, q: "He speaks very ___.", hint: "good – adverb", ans: ["well"] },
+        { id: 140, q: "She is a ___ careful person.", hint: "real – adjective", ans: ["really"] },
+        { id: 141, q: "I have ___ finished my homework.", hint: "already/yesterday", ans: ["already"] },
+        { id: 142, q: "Have you ___ been to Luxor?", hint: "ever/ago", ans: ["ever"] },
+        { id: 143, q: "I have never ___ a horse.", hint: "ride – V3", ans: ["ridden"] },
+        { id: 144, q: "They haven't arrived ___.", hint: "yet/last", ans: ["yet"] },
+        { id: 145, q: "We ___ to the beach last summer.", hint: "go – past", ans: ["went"] },
+        { id: 146, q: "She has ___ her keys.", hint: "lose – V3", ans: ["lost"] },
+        { id: 147, q: "The past participle of 'eat' is ___.", hint: "V3", ans: ["eaten"] },
+        { id: 148, q: "The past simple of 'take' is ___.", hint: "V2", ans: ["took"] },
+        { id: 149, q: "I ___ (not / watch) TV yesterday.", hint: "not / watch", ans: ["didn't watch", "did not watch"] },
+        { id: 150, q: "___ he ever ___ (visit) London?", hint: "visit", ans: ["has visited", "has / visited"] }
+      ];
+
+      const EXAM_PASSAGES = [
+        {
+          title: "PASSAGE 1 – A Student's Daily Routine",
+          level: "EASY",
+          lvlClass: "lvl-easy",
+          text: "My name is Adam. I am eighteen years old and I live in a bright apartment in Cairo with my parents and my younger sister. I am a first-year student studying English and computer science at university, and I really enjoy both subjects because they help me think clearly and solve problems. On weekdays, my alarm rings early, and I usually get up at six thirty. After washing up and getting dressed, I have breakfast with my parents in the kitchen. We often talk about the news or my plans for the day before I walk to the bus stop and go to university by bus. My classes start at nine o'clock, and I spend the morning taking notes, working in the computer lab, and practicing speaking with my classmates. At noon, I eat a quick sandwich in the campus cafeteria. In the evening, after returning home, I do my homework, review my lectures for an hour, and sometimes play football with my friends in the neighborhood park. On Thursdays, I visit my grandparents, and I never go to bed after midnight so that I feel fresh for the next day.",
+          questions: [
+            { id: 151, q: "What is the student's name?", ans: "Adam" },
+            { id: 152, q: "How old is Adam?", ans: "18" },
+            { id: 153, q: "Where does he live?", ans: "Cairo (with his parents and younger sister)" },
+            { id: 154, q: "What does he study?", ans: "English and computer science" },
+            { id: 155, q: "What time does he usually get up?", ans: "6:30" },
+            { id: 156, q: "Who does he have breakfast with?", ans: "His parents" },
+            { id: 157, q: "How does he go to university?", ans: "By bus" },
+            { id: 158, q: "When do his classes start?", ans: "9:00" },
+            { id: 159, q: "What does he sometimes do with his friends?", ans: "Play football" },
+            { id: 160, q: "Does he go to bed after midnight?", ans: "No" }
+          ]
+        },
+        {
+          title: "PASSAGE 2 – A Weekend in Alexandria",
+          level: "MEDIUM",
+          lvlClass: "lvl-medium",
+          text: "Last weekend, Mariam decided to take a short break from her busy schedule and went to Alexandria with her sister. They left their house early and travelled by train on Friday morning, enjoying the changing scenery along the way. When they arrived, the weather was sunny but a little windy, which made walking along the Corniche very refreshing. During the afternoon, they visited the famous library and spent hours looking at old books and modern exhibitions. Later, they walked near the sea and took photographs of the fishing boats. At lunchtime, they ate fresh grilled fish and rice in a small restaurant near the harbor. The food was delicious, but the restaurant was more expensive than they expected, so they had coffee at a quieter café afterward. They returned to Cairo on Saturday evening, feeling relaxed and ready for the new week.",
+          questions: [
+            { id: 161, q: "Where did Mariam go last weekend?", ans: "Alexandria" },
+            { id: 162, q: "Who went with her?", ans: "Her sister" },
+            { id: 163, q: "How did they travel?", ans: "By train" },
+            { id: 164, q: "When did they travel?", ans: "Friday morning" },
+            { id: 165, q: "What was the weather like?", ans: "Sunny but a little windy" },
+            { id: 166, q: "What place did they visit?", ans: "The library" },
+            { id: 167, q: "Where did they walk?", ans: "Near the sea (along the Corniche)" },
+            { id: 168, q: "What did they eat for lunch?", ans: "Fish (and rice)" },
+            { id: 169, q: "Was the restaurant cheap?", ans: "No" },
+            { id: 170, q: "When did they return to Cairo?", ans: "Saturday evening" }
+          ]
+        },
+        {
+          title: "PASSAGE 3 – A New Job",
+          level: "HARD",
+          lvlClass: "lvl-hard",
+          text: "Omar works in a busy four-star hotel near the city center, where he started three months ago. He usually starts work at eight in the morning and finishes at four in the afternoon, giving him time to exercise or study in the late afternoon. Today, however, his colleague is sick, so he is working a late shift at the reception desk. Right now, he is helping a family with two children check in, explaining the breakfast hours, and answering questions about the city's museums and transport. Omar can speak Arabic and English fluently, and he is learning Spanish in evening classes so he can assist even more international guests. He likes his job very much because he meets people from different countries, learns about new cultures, and practices his communication skills every day.",
+          questions: [
+            { id: 171, q: "Where does Omar work?", ans: "In a hotel" },
+            { id: 172, q: "What time does he usually start?", ans: "8:00 AM" },
+            { id: 173, q: "What time does he usually finish?", ans: "4:00 PM" },
+            { id: 174, q: "Is he working his usual shift today?", ans: "No" },
+            { id: 175, q: "What is he doing today?", ans: "Working a late shift at reception" },
+            { id: 176, q: "Who is he helping?", ans: "A family with two children" },
+            { id: 177, q: "What languages can he speak?", ans: "Arabic and English" },
+            { id: 178, q: "Which language is he learning?", ans: "Spanish" },
+            { id: 179, q: "Why does he like his job?", ans: "He meets people from different countries and learns new cultures" },
+            { id: 180, q: "Does he meet people from different countries?", ans: "Yes" }
+          ]
+        },
+        {
+          title: "PASSAGE 4 – Healthy Plans",
+          level: "VERY HARD",
+          lvlClass: "lvl-vhard",
+          text: "After feeling tired for several months, Nour made a clear plan because she wants to be healthier and have more energy. She is going to walk for thirty minutes every day in the early morning and eat more fruit and vegetables with her main meals. She explained to her cousin that she doesn't have to buy expensive imported food; she can choose simple, fresh, local healthy meals like lentils, salads, and grilled chicken. Her doctor says she should drink enough water throughout the day, get regular sleep, and shouldn't eat too many sweets or drink sugary sodas. Nour thinks she will feel better and sleep more deeply in a few weeks. In addition, she might join a swimming club next month if her work schedule allows.",
+          questions: [
+            { id: 181, q: "What does Nour want?", ans: "To be healthier and have more energy" },
+            { id: 182, q: "How long is she going to walk every day?", ans: "30 minutes" },
+            { id: 183, q: "What food is she going to eat more of?", ans: "Fruit and vegetables" },
+            { id: 184, q: "Does she have to buy expensive food?", ans: "No" },
+            { id: 185, q: "What can she choose?", ans: "Simple, fresh, local healthy meals" },
+            { id: 186, q: "What does her doctor say she should drink?", ans: "Water" },
+            { id: 187, q: "What shouldn't she eat too many of?", ans: "Sweets (and sugary sodas)" },
+            { id: 188, q: "How does Nour think she will feel?", ans: "Better and able to sleep more deeply" },
+            { id: 189, q: "When does she think she will feel better?", ans: "In a few weeks" },
+            { id: 190, q: "What might she do next month?", ans: "Join a swimming club" }
+          ]
+        },
+        {
+          title: "PASSAGE 5 – Life Experiences",
+          level: "VERY HARD",
+          lvlClass: "lvl-vhard",
+          text: "Hany loves travelling and discovering new places, even when his budget is limited. Over the past few years, he has visited many cities and towns in Egypt, from the Mediterranean coast to Upper Egypt, but he has never travelled outside the country. He has been to Luxor twice and has seen the ancient temples and tombs there, which inspired him to read more about archaeology. Last year, he went to Aswan with his friends, sailed on the Nile, and took many photos of the islands and sunset. He wants to visit Italy one day because he is deeply interested in history, architecture, and art. He has already saved some money for the trip in a special account, but he hasn't booked a ticket yet because he is still comparing flight prices and visa dates.",
+          questions: [
+            { id: 191, q: "What does Hany love?", ans: "Travelling" },
+            { id: 192, q: "Has he travelled outside Egypt?", ans: "No" },
+            { id: 193, q: "How many times has he been to Luxor?", ans: "Twice" },
+            { id: 194, q: "What has he seen in Luxor?", ans: "Ancient temples and tombs" },
+            { id: 195, q: "Where did he go last year?", ans: "Aswan" },
+            { id: 196, q: "Who did he travel with?", ans: "His friends" },
+            { id: 197, q: "What did he take?", ans: "Many photos" },
+            { id: 198, q: "Which country does he want to visit?", ans: "Italy" },
+            { id: 199, q: "Why is he interested in visiting Italy?", ans: "History, architecture, and art" },
+            { id: 200, q: "Has he booked a ticket?", ans: "No" }
+          ]
+        }
+      ];
+
+      const WB_TEMPLATES = [
+        { words: ["do", "am", "can", "are", "is", "does"], sentences: ["I ___ a first-year student.", "My friends ___ from Egypt.", "___ your brother work here?", "She ___ not like tea.", "___ you speak English?", "We ___ happy today."], ans: ["am", "are", "Does", "does", "Do", "are"] },
+        { words: ["hardly", "sometimes", "usually", "often", "always", "never"], sentences: ["I ___ get up at seven on weekdays.", "He is ___ late; he is always on time.", "We ___ play football after class, but not every day.", "She ___ visits her grandmother on Fridays.", "They ___ have breakfast at home every day.", "I ___ ever watch TV in the morning."], ans: ["usually", "never", "sometimes", "often", "always", "hardly"] },
+        { words: ["a", "some", "much", "any", "many", "an"], sentences: ["There are ___ apples on the table.", "Have you got ___ brothers?", "How ___ water do you drink?", "How ___ students are in your class?", "I need ___ new notebook.", "She eats ___ orange every day."], ans: ["some", "any", "much", "many", "a", "an"] },
+        { words: ["visited", "went", "saw", "had", "were", "was"], sentences: ["I ___ at home yesterday.", "They ___ very tired after the trip.", "We ___ to Alexandria last summer.", "She ___ a famous museum.", "He ___ lunch at two o'clock.", "My family ___ the old castle."], ans: ["was", "were", "went", "saw", "had", "visited"] },
+        { words: ["any", "are", "were", "is", "was", "there"], sentences: ["___ is a bank near here.", "There ___ two bedrooms in the flat.", "There ___ a big park in my town.", "Are there ___ apples in the fridge?", "The shops ___ closed yesterday.", "The weather ___ sunny last Monday."], ans: ["There", "are", "is", "any", "were", "was"] },
+        { words: ["bigger", "biggest", "less", "most", "than", "as"], sentences: ["A car is usually ___ expensive than a bicycle.", "This is the ___ building in the city.", "My bag is ___ comfortable than yours.", "She is the ___ hardworking student in the group.", "Ali is taller ___ Omar.", "This room is ___ big as that one."], ans: ["more", "biggest", "less", "most", "than", "as"] },
+        { words: ["am", "is", "are", "wearing", "studying", "raining"], sentences: ["I ___ learning English now.", "She ___ a blue jacket today.", "They ___ playing in the garden.", "He is ___ a blue jacket today.", "We are ___ computer science this term.", "It is ___ outside."], ans: ["am", "is", "are", "wearing", "studying", "raining"] },
+        { words: ["won't", "would", "will", "might", "going", "to"], sentences: ["I am ___ visit my uncle tomorrow.", "She is going ___ buy a new phone.", "I think it ___ rain later.", "They ___ come; they are not sure.", "He ___ be late because he has a car.", "I ___ like a cup of tea, please."], ans: ["going", "to", "will", "might", "won't", "would"] },
+        { words: ["can", "should", "must", "has", "shouldn't", "have"], sentences: ["You ___ drink enough water.", "You ___ eat too many sweets.", "I ___ got two sisters.", "He ___ got a new laptop.", "We ___ speak quietly in the library.", "You ___ ask your teacher for help."], ans: ["should", "shouldn't", "have", "has", "must", "can"] },
+        { words: ["ever", "already", "for", "never", "since", "yet"], sentences: ["Have you ___ travelled abroad?", "I have ___ eaten sushi; I don't like it.", "She has ___ finished her homework.", "They haven't arrived ___.", "We have lived here ___ 2020.", "He has worked here ___ three years."], ans: ["ever", "never", "already", "yet", "since", "for"] }
+      ];
+
+      const EXAM_PART4 = Array.from({ length: 50 }, (_, idx) => {
+        const tpl = WB_TEMPLATES[idx % WB_TEMPLATES.length];
+        return { id: 201 + idx, ...tpl };
+      });
+
+      let appState = { p1: {}, p2: {}, p3: {}, p4: {}, checked: false, instantGrade: true, showKey: false, activeTab: 'part-1' };
+      let activeChip = null;
+      let chatHistory = [];
+
+      function safeLoad() {
+        try {
+          const saved = localStorage.getItem(STORE_KEY);
+          if (saved) {
+            appState = { ...appState, ...JSON.parse(saved) };
+            if (typeof appState.instantGrade !== 'boolean') appState.instantGrade = true;
+          }
+        } catch (err) {}
+      }
+      function safeSave() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(appState)); } catch (err) {}
+      }
+      function syncInstantToggleUI() {
+        const cb = document.getElementById('toggle-instant');
+        const lbl = document.getElementById('instant-toggle-label');
+        if (!cb || !lbl) return;
+        cb.checked = Boolean(appState.instantGrade);
+        lbl.classList.toggle('off', !appState.instantGrade);
+      }
+      function esc(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function notify(msg) {
+        document.getElementById('status-msg').textContent = msg;
+        document.getElementById('status-toast').classList.remove('hidden');
+      }
+
+      function switchTab(tabId) {
+        appState.activeTab = tabId;
+        safeSave();
+        document.querySelectorAll('.panel').forEach(el => {
+          el.classList.toggle('active', el.id === `panel-${tabId}`);
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function drawPart1() {
+        const letters = ['A', 'B', 'C', 'D'];
+        const container = document.getElementById('part-1-list');
+        container.innerHTML = EXAM_PART1.map(item => {
+          const chosen = appState.p1[item.id] || '';
+          const hasChosen = Boolean(chosen);
+          const ok = chosen === item.ans;
+          const showEval = appState.checked || (appState.instantGrade && hasChosen);
+          const cardCls = !showEval ? '' : (ok ? 'is-correct' : 'is-wrong');
+          const optsHtml = item.opts.map((opt, idx) => {
+            const l = letters[idx];
+            const isSel = chosen === l;
+            let cls = '';
+            if (isSel && !showEval) cls = 'selected';
+            else if (showEval && l === item.ans) cls = 'correct';
+            else if (showEval && isSel && l !== item.ans) cls = 'wrong';
+            return `<button type="button" class="opt-btn ltr ${cls}" data-p1-id="${item.id}" data-opt="${l}"><strong>${l})</strong><span>${esc(opt)}</span></button>`;
+          }).join('');
+
+          return `
+            <article class="card ${cardCls}">
+              <div class="q-header">
+                <p class="q-title ltr"><span class="q-num">${item.id}.</span>${esc(item.q)}</p>
+                ${showEval ? `<span class="q-status ${ok ? 'ok' : 'no'}">${ok ? '✓' : item.ans}</span>` : ''}
+              </div>
+              <div class="opts-grid">${optsHtml}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function drawPart2() {
+        const container = document.getElementById('part-2-list');
+        container.innerHTML = EXAM_PART2.map(item => {
+          const val = appState.p2[item.id] || '';
+          const trimmed = val.trim();
+          const ok = trimmed.length > 0 && item.ans.some(a => a.toLowerCase() === trimmed.toLowerCase());
+          const showEval = appState.checked || (appState.instantGrade && trimmed.length > 0);
+          const cardCls = !showEval ? '' : (ok ? 'is-correct' : 'is-wrong');
+          return `
+            <article class="card ${cardCls}">
+              <div class="q-header">
+                <p class="q-title ltr"><span class="q-num">${item.id}.</span>${esc(item.q)}</p>
+                <span class="q-hint ltr">${esc(item.hint)}</span>
+              </div>
+              <div class="input-row">
+                <input type="text" class="text-input ltr" data-p2-id="${item.id}" value="${esc(val)}" placeholder="Type your answer..." />
+                ${showEval ? `<span class="q-status ${ok ? 'ok' : 'no'} ltr">${ok ? '✓' : esc(item.ans[0])}</span>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function drawPart3() {
+        const container = document.getElementById('part-3-list');
+        container.innerHTML = EXAM_PASSAGES.map(p => {
+          const qHtml = p.questions.map(q => {
+            const val = appState.p3[q.id] || '';
+            const showModel = appState.checked || (appState.instantGrade && val.trim().length > 0);
+            return `
+              <div class="comp-item">
+                <p class="ltr"><span class="q-num">${q.id}.</span>${esc(q.q)}</p>
+                <input type="text" class="text-input ltr" data-p3-id="${q.id}" value="${esc(val)}" placeholder="Write answer in English..." />
+                ${showModel ? `<p class="model-ans ltr">Model: ${esc(q.ans)}</p>` : ''}
+              </div>
+            `;
+          }).join('');
+          return `
+            <div class="passage-card">
+              <div class="passage-head">
+                <h3 class="ltr">${esc(p.title)}</h3>
+                <span class="level-badge ${p.lvlClass} ltr">[${p.level}]</span>
+              </div>
+              <div class="passage-text ltr">${esc(p.text)}</div>
+              <div class="grid-2">${qHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function drawPart4() {
+        const container = document.getElementById('part-4-list');
+        container.innerHTML = EXAM_PART4.map(item => {
+          const vals = appState.p4[item.id] || ["", "", "", "", "", ""];
+          const used = new Set(vals.map(w => (w || '').trim().toLowerCase()).filter(Boolean));
+          const chipsHtml = item.words.map(w => {
+            const isSel = activeChip && activeChip.qId === item.id && activeChip.word === w;
+            const isUsed = used.has(w.toLowerCase());
+            const cls = isSel ? 'selected' : (isUsed ? 'used' : '');
+            return `<button type="button" class="word-chip ltr ${cls}" data-chip-q="${item.id}" data-chip-w="${esc(w)}">${esc(w)}</button>`;
+          }).join('');
+
+          const sentsHtml = item.sentences.map((s, idx) => {
+            const parts = s.split('___');
+            const v = vals[idx] || '';
+            const trimmed = v.trim();
+            const ok = trimmed.length > 0 && trimmed.toLowerCase() === item.ans[idx].toLowerCase();
+            const showEval = appState.checked || (appState.instantGrade && trimmed.length > 0);
+            const cls = showEval ? (ok ? 'ok' : 'no') : '';
+            return `
+              <div class="wb-sent ltr ${cls}">
+                <strong style="color:var(--primary)">${idx + 1}.</strong>
+                <span>${esc(parts[0])}</span>
+                <input type="text" class="wb-input ltr" data-p4-q="${item.id}" data-p4-s="${idx}" value="${esc(v)}" placeholder="word" />
+                <span>${esc(parts[1] || '')}</span>
+                ${showEval ? `<span class="q-status ${ok ? 'ok' : 'no'}" style="margin-left:auto">${ok ? '✓' : esc(item.ans[idx])}</span>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="card" style="margin-bottom:14px;">
+              <div class="q-header">
+                <h3 class="q-title ltr">Question ${item.id}</h3>
+                <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" data-clear-wb="${item.id}">مسح</button>
+              </div>
+              <div class="wb-box">
+                <div class="wb-label ltr">WORD BANK (6 WORDS)</div>
+                <div class="wb-grid">${chipsHtml}</div>
+              </div>
+              <div class="grid-2">${sentsHtml}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function drawAnswerKey() {
+        const body = document.getElementById('answer-key-body');
+        body.classList.toggle('hidden', !appState.showKey);
+        const k1 = EXAM_PART1.map(x => `<span class="key-pill ltr"><strong>${x.id}:</strong> ${x.ans}</span>`).join('');
+        const k2 = EXAM_PART2.map(x => `<span class="key-pill ltr"><strong>${x.id}:</strong> ${esc(x.ans[0])}</span>`).join('');
+        const k3 = EXAM_PASSAGES.flatMap(p => p.questions).map(x => `<div class="key-item ltr"><strong>${x.id}.</strong> ${esc(x.ans)}</div>`).join('');
+        const k4 = EXAM_PART4.map(x => `<div class="key-item ltr"><strong style="color:var(--primary)">Q${x.id}:</strong> ${x.ans.map((w, i) => `${i + 1}:${esc(w)}`).join(' | ')}</div>`).join('');
+
+        body.innerHTML = `
+          <div class="key-group"><h3>Part 1 (1–100)</h3><div class="key-pills">${k1}</div></div>
+          <div class="key-group"><h3>Part 2 (101–150)</h3><div class="key-pills">${k2}</div></div>
+          <div class="key-group"><h3>Part 3 (151–200)</h3><div class="key-grid">${k3}</div></div>
+          <div class="key-group" style="margin-bottom:0;"><h3>Part 4 (201–250)</h3><div class="key-grid">${k4}</div></div>
+        `;
+      }
+
+      function refreshStats() {
+        let score = 0;
+        let answered = 0;
+        const total = 100 + 50 + 50 + 300;
+        EXAM_PART1.forEach(x => { if (appState.p1[x.id]) answered++; if (appState.p1[x.id] === x.ans) score++; });
+        EXAM_PART2.forEach(x => { const v = (appState.p2[x.id] || '').trim().toLowerCase(); if (v) answered++; if (x.ans.some(a => a.toLowerCase() === v)) score++; });
+        EXAM_PASSAGES.flatMap(p => p.questions).forEach(x => { if ((appState.p3[x.id] || '').trim()) { answered++; score++; } });
+        EXAM_PART4.forEach(x => { (appState.p4[x.id] || []).forEach((v, i) => { if ((v || '').trim()) answered++; if ((v || '').trim().toLowerCase() === x.ans[i].toLowerCase()) score++; }); });
+
+        const pct = Math.round((answered / total) * 100);
+        document.getElementById('score-display').textContent = `${score} / ${total}`;
+        document.getElementById('progress-text').textContent = `${pct}%`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+      }
+
+      function renderAll() {
+        syncInstantToggleUI();
+        drawPart1();
+        drawPart2();
+        drawPart3();
+        drawPart4();
+        drawAnswerKey();
+        refreshStats();
+      }
+
+      // Global Event Delegation
+      document.addEventListener('click', (e) => {
+        const tab = e.target.closest('.tab-btn');
+        if (tab) { switchTab(tab.dataset.tab); return; }
+
+        const opt = e.target.closest('[data-p1-id]');
+        if (opt) {
+          appState.p1[Number(opt.dataset.p1Id)] = opt.dataset.opt;
+          safeSave();
+          drawPart1();
+          refreshStats();
+          return;
+        }
+
+        const chip = e.target.closest('[data-chip-q]');
+        if (chip) {
+          const qId = Number(chip.dataset.chipQ);
+          const w = chip.dataset.chipW;
+          activeChip = (activeChip && activeChip.qId === qId && activeChip.word === w) ? null : { qId, word: w };
+          drawPart4();
+          return;
+        }
+
+        const clr = e.target.closest('[data-clear-wb]');
+        if (clr) {
+          appState.p4[Number(clr.dataset.clearWb)] = ["", "", "", "", "", ""];
+          safeSave();
+          drawPart4();
+          refreshStats();
+          return;
+        }
+
+        const pChip = e.target.closest('.prompt-chip');
+        if (pChip) {
+          sendToMetwally(pChip.dataset.prompt);
+          return;
+        }
+      });
+
+      document.addEventListener('focusin', (e) => {
+        const inp = e.target.closest('[data-p4-q]');
+        if (inp && activeChip) {
+          const qId = Number(inp.dataset.p4Q);
+          const sIdx = Number(inp.dataset.p4S);
+          if (activeChip.qId === qId) {
+            if (!appState.p4[qId]) appState.p4[qId] = ["", "", "", "", "", ""];
+            appState.p4[qId][sIdx] = activeChip.word;
+            activeChip = null;
+            safeSave();
+            drawPart4();
+            refreshStats();
+          }
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const p2 = e.target.closest('[data-p2-id]');
+        if (p2) {
+          appState.p2[Number(p2.dataset.p2Id)] = p2.value;
+          safeSave();
+          if (appState.instantGrade) drawPart2();
+          refreshStats();
+          return;
+        }
+        const p3 = e.target.closest('[data-p3-id]');
+        if (p3) {
+          appState.p3[Number(p3.dataset.p3Id)] = p3.value;
+          safeSave();
+          if (appState.instantGrade) drawPart3();
+          refreshStats();
+          return;
+        }
+        const p4 = e.target.closest('[data-p4-q]');
+        if (p4) {
+          const qId = Number(p4.dataset.p4Q);
+          const sIdx = Number(p4.dataset.p4S);
+          if (!appState.p4[qId]) appState.p4[qId] = ["", "", "", "", "", ""];
+          appState.p4[qId][sIdx] = p4.value;
+          safeSave();
+          if (appState.instantGrade) drawPart4();
+          refreshStats();
+        }
+      });
+
+      document.getElementById('toggle-instant').addEventListener('change', (e) => {
+        appState.instantGrade = Boolean(e.target.checked);
+        safeSave();
+        renderAll();
+        notify(appState.instantGrade ? 'تم تفعيل التصحيح الفوري لكل نقطة.' : 'تم إيقاف التصحيح الفوري.');
+      });
+
+      document.getElementById('btn-check').addEventListener('click', () => {
+        appState.checked = true;
+        safeSave();
+        renderAll();
+        notify('تم التصحيح التلقائي لجميع الأسئلة! راجع درجاتك وإجاباتك.');
+      });
+      document.getElementById('btn-toggle-key').addEventListener('click', () => {
+        appState.showKey = !appState.showKey;
+        safeSave();
+        drawAnswerKey();
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('close-toast').addEventListener('click', () => document.getElementById('status-toast').classList.add('hidden'));
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('cancel-reset').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('confirm-reset').addEventListener('click', () => {
+        appState = { p1: {}, p2: {}, p3: {}, p4: {}, checked: false, instantGrade: appState.instantGrade, showKey: false, activeTab: appState.activeTab };
+        activeChip = null;
+        safeSave();
+        renderAll();
+        resetModal.classList.remove('open');
+        notify('تمت إعادة ضبط جميع الإجابات بنجاح.');
+      });
+
+      // AI Assistant: اسال الحج متوالي (Gemini API + Offline Smart Fallback)
+      const chatOverlay = document.getElementById('chat-overlay');
+      const chatMessages = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatSend = document.getElementById('chat-send');
+
+      document.getElementById('ai-fab').addEventListener('click', () => {
+        chatOverlay.classList.add('open');
+        setTimeout(() => chatInput.focus(), 180);
+      });
+      document.getElementById('chat-close').addEventListener('click', () => chatOverlay.classList.remove('open'));
+      chatOverlay.addEventListener('click', (e) => { if (e.target === chatOverlay) chatOverlay.classList.remove('open'); });
+
+      function appendMsg(role, text, isLoading = false) {
+        const div = document.createElement('div');
+        div.className = `msg ${role === 'user' ? 'msg-user' : 'msg-bot'} ${isLoading ? 'msg-loading' : ''}`;
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return div;
+      }
+
+      const API_KEY_STORE = 'metwally_gemini_api_key_v1';
+      const settingsToggle = document.getElementById('chat-settings-toggle');
+      const settingsPanel = document.getElementById('chat-settings');
+      const apiKeyInput = document.getElementById('api-key-input');
+      const saveKeyBtn = document.getElementById('save-api-key');
+      const clearKeyBtn = document.getElementById('clear-api-key');
+      const modeBadge = document.getElementById('chat-mode-badge');
+
+      function getSavedApiKey() {
+        try { return (localStorage.getItem(API_KEY_STORE) || '').trim(); } catch (e) { return ''; }
+      }
+      function updateModeBadge() {
+        const hasKey = Boolean(getSavedApiKey());
+        modeBadge.textContent = hasKey ? 'مفتاح خاص مفعّل ✅' : 'متصل بـ Gemini AI ⚡';
+      }
+      settingsToggle.addEventListener('click', () => {
+        settingsPanel.classList.toggle('open');
+        apiKeyInput.value = getSavedApiKey();
+      });
+      saveKeyBtn.addEventListener('click', () => {
+        const k = apiKeyInput.value.trim();
+        try { localStorage.setItem(API_KEY_STORE, k); } catch (e) {}
+        updateModeBadge();
+        settingsPanel.classList.remove('open');
+        appendMsg('bot', k ? 'تمام يا ابني! تم حفظ مفتاح Gemini API في متصفحك.' : 'تم استخدام الاتصال الافتراضي التلقائي بنجاح.');
+      });
+      clearKeyBtn.addEventListener('click', () => {
+        apiKeyInput.value = '';
+        try { localStorage.removeItem(API_KEY_STORE); } catch (e) {}
+        updateModeBadge();
+        appendMsg('bot', 'تم مسح المفتاح الخاص والرجوع للاتصال التلقائي.');
+      });
+      updateModeBadge();
+
+      function getOfflineMetwallyReply(text) {
+        const q = text.toLowerCase();
+
+        // 1) Check if user is asking about a specific question number (1-250)
+        const numMatch = text.match(/\b([1-9]\d{0,2})\b/);
+        if (numMatch) {
+          const num = parseInt(numMatch[1], 10);
+          if (num >= 1 && num <= 100) {
+            const item = EXAM_PART1.find(x => x.id === num);
+            if (item) {
+              const letters = ['A', 'B', 'C', 'D'];
+              const ansIdx = letters.indexOf(item.ans);
+              const ansText = item.opts[ansIdx] || '';
+              return `📌 السؤال رقم ${num} (الجزء 1 - اختر):\n"${item.q}"\n\n✅ الإجابة الصحيحة: ${item.ans}) ${ansText}`;
+            }
+          } else if (num >= 101 && num <= 150) {
+            const item = EXAM_PART2.find(x => x.id === num);
+            if (item) {
+              return `📌 السؤال رقم ${num} (الجزء 2 - أكمل):\n"${item.q}" (تلميح: ${item.hint})\n\n✅ الإجابة الصحيحة: ${item.ans.join(' / ')}`;
+            }
+          } else if (num >= 151 && num <= 200) {
+            const item = EXAM_PASSAGES.flatMap(p => p.questions).find(x => x.id === num);
+            if (item) {
+              return `📌 السؤال رقم ${num} (الجزء 3 - قطع القراءة):\n"${item.q}"\n\n✅ الإجابة النموذجية: ${item.ans}`;
+            }
+          } else if (num >= 201 && num <= 250) {
+            const item = EXAM_PART4.find(x => x.id === num);
+            if (item) {
+              return `📌 السؤال رقم ${num} (الجزء 4 - بنك الكلمات):\nالترتيب الصحيح للكلمات:\n` + item.ans.map((w, i) => `${i + 1}) ${w}`).join(' | ');
+            }
+          }
+        }
+
+        // 2) Built-in Speakout Elementary grammar guide
+        if (q.includes('present simple') || q.includes('المضارع البسيط')) {
+          return `قاعدة Present Simple (المضارع البسيط) ببساطة يا بطل:\n• بنستخدمها للعادات والحقائق اليومية.\n• مع (I / You / We / They) الفعل بدون إضافات: I study English every day.\n• مع (He / She / It) بنزود s / es / ies: She studies / He goes.\n• في النفي والسؤال: don't / do مع الجمع، و doesn't / does مع المفرد (وبعدهم الفعل في المصدر).`;
+        }
+        if (q.includes('present continuous') || q.includes('المضارع المستمر')) {
+          return `قاعدة Present Continuous (المضارع المستمر):\n• لحاجة بتحصل دلوقتي (now / at the moment / Look!).\n• التكوين: am / is / are + verb-ing\n• مثال: Look! The children are playing football.`;
+        }
+        if (q.includes('much') || q.includes('many')) {
+          return `الفرق بين much و many:\n• How many + اسم يُعد (جمع): How many eggs? / How many students?\n• How much + اسم لا يُعد (مفرد): How much milk? / How much water? / How much money?`;
+        }
+        if (q.includes('some') || q.includes('any')) {
+          return `الفرق بين some و any:\n• some: في الجملة المثبتة والطلب/العرض المؤدب (Would you like some tea?).\n• any: في النفي والسؤال (There aren't any chairs. / Are there any cafés?).`;
+        }
+        if (q.includes('past simple') || q.includes('الماضي البسيط')) {
+          return `قاعدة Past Simple (الماضي البسيط):\n• بنستخدمها لحاجة حصلت وخلصت (yesterday / last week / in 2023).\n• مع الأفعال العادية بنضيف ed (watched / played).\n• مع الأفعال الشاذة بنحفظ التصريف التاني (go → went / buy → bought).\n• في النفي والسؤال: didn't / Did + المصدر (I didn't have breakfast).`;
+        }
+        if (q.includes('present perfect') || q.includes('المضارع التام') || q.includes('ever') || q.includes('never')) {
+          return `قاعدة Present Perfect (المضارع التام):\n• التكوين: have / has + التصريف الثالث (V3).\n• ever: في السؤال عن الخبرة (Have you ever been to London?).\n• never: للنفي (I have never eaten sushi).\n• yet: في آخر النفي والسؤال. already: للشيء اللي خلص بالفعل.`;
+        }
+        if (q.includes('القطعة') || q.includes('reading')) {
+          return `إزاي تحل سؤال القطعة (Reading) بسهولة في الامتحان؟\n1) اقرأ الأسئلة الأول قبل ما تقرأ القطعة عشان تعرف بتدور على إيه.\n2) دور على كلمات مفتاحية (Keywords) زي الأسماء، الأرقام، المواعيد، والأماكن.\n3) لو السؤال بـ (Does / Is / Did / Has) فالإجابة غالبًا Yes أو No.\n4) اكتب إجابة قصيرة وواضحة من النص مباشرة.`;
+        }
+        if (q.includes('راجع') || q.includes('إجابة') || q.includes('اجابة')) {
+          return `ابعتلي رقم السؤال (من 1 لـ 250) أو اكتب السؤال وإجابتك، وأنا هطلع لك الإجابة الصحيحة فورًا!`;
+        }
+
+        return `أنا شغال دلوقتي في الوضع الأوفلاين الذكي، فأقدر أساعدك فورًا لو:\n• كتبت رقم أي سؤال في البنك (مثلاً: "سؤال 43" أو "120" أو "205").\n• سألت عن قاعدة من منهج Speakout Elementary (زي: Present Simple, Present Continuous, Past Simple, Present Perfect, much و many, some و any).`;
+      }
+
+      async function callGeminiWithBackoff(userText, apiKey, retries = 2, delay = 1000) {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const systemPrompt = "أنت 'الحج متوالي'، مدرس لغة إنجليزية مصري ودود وصبور وذكي بتساعد طلبة منهج Speakout Elementary (250-Question Exam Practice Bank). اشرح القواعد والكلمات والقطع وصحح إجابات الطالب باللهجة المصرية البسيطة الواضحة مع أمثلة إنجليزي قصيرة ومفيدة. خليك مشجع ومنظم في ردك.";
+
+        chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+        const payload = {
+          contents: chatHistory,
+          systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const resp = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!reply) throw new Error('Empty response');
+            chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+            return reply;
+          } catch (err) {
+            if (attempt < retries) {
+              await new Promise(r => setTimeout(r, delay * Math.pow(2, attempt)));
+            } else {
+              chatHistory.pop();
+              throw err;
+            }
+          }
+        }
+      }
+
+      async function sendToMetwally(text) {
+        const clean = (text || '').trim();
+        if (!clean || chatSend.disabled) return;
+        appendMsg('user', clean);
+        chatInput.value = '';
+        chatSend.disabled = true;
+
+        const apiKey = getSavedApiKey() || "";
+        const loadingEl = appendMsg('bot', 'الحج متوالي بيفكر في الرد... ⏳', true);
+
+        try {
+          const reply = await callGeminiWithBackoff(clean, apiKey);
+          loadingEl.classList.remove('msg-loading');
+          loadingEl.textContent = reply;
+        } catch (err) {
+          loadingEl.classList.remove('msg-loading');
+          const fallback = getOfflineMetwallyReply(clean);
+          loadingEl.textContent = `${fallback}`;
+        } finally {
+          chatSend.disabled = false;
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendToMetwally(chatInput.value);
+      });
+
+      // Init
+      safeLoad();
+      renderAll();
+      switchTab(appState.activeTab || 'part-1');
+    });
+  </script>
+</body>
+</html>
